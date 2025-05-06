@@ -1,13 +1,14 @@
 import Header from "@/components/header";
 
-export default function About() {
+export default function Contacts() {
   return (
     <>
       <Header />
-      <div className="w-full h-[100vh] flex flex-col items-center justify-center gap-10">
-        <h1 className="text-8xl center">Contacts</h1>
-        <p className="text-2xl center">This is the about page.</p>
-      </div>
+      <iframe
+        src="https://storm-balaur-bab.notion.site/ebd/1eb06429d04e80539025c15ee5808e3d"
+        className="w-full h-[calc(100vh-64px)]"
+        title="LINEnglish form"
+      />
     </>
   );
 }

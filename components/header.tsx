@@ -17,19 +17,28 @@ export default function Header() {
     };
   }, []);
 
+  const [navOpened, setNavOpened] = useState(false);
+
   return (
-    <header className="w-full h-28 px-4 py-6 flex items-center justify-around sticky top-0">
+    <header className="w-full h-28 bg-white px-4 py-6 flex items-center justify-around sticky top-0 z-50">
       <div className="h-full flex items-center gap-8">
         <div className="h-full aspect-square bg-[url('/logo.png')] bg-cover" />
         <h1 className="text-4xl">LINEnglish</h1>
       </div>
 
-      <nav className="h-full">
-        <div className="h-full aspect-square relative *:absolute *:bg-(--primary)">
-          <span className="top-1/4 w-full h-1 absolute" />
-          <span className="top-3/4 w−full h-1 absolute" />
-        </div>
-        <ol className="h-full items-center gap-8 md:flex hidden">
+      <div
+        className={`md:hidden h-2/3 aspect-square relative *:absolute *:w-full *:h-0.75 *:transition-all *:duration-300 ${navOpened ? "*:bg-(--primary) translate-y-4" : "*:bg-(--text-primary)"}`}
+        onClick={() => setNavOpened(!navOpened)}
+        onKeyUp={() => {}}
+      >
+        <span className={navOpened ? "rotate-45" : "top-1/4"} />
+        <span className={navOpened ? "-rotate-45" : "bottom-1/4"} />
+      </div>
+
+      <nav
+        className={`md:block ${navOpened ? "block absolute top-32 right-0 bg-white shadow-md rounded-l-md h-auto px-2 py-4" : "hidden h-full"}`}
+      >
+        <ol className="h-full items-center gap-8 flex-col md:flex-row flex">
           {["Home", "About", "Contacts"].map((item, index) => (
             <li key={index.toString()}>
               <Link
