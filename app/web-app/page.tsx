@@ -1,8 +1,14 @@
-export default function WebApp() {
+import { getServerSession } from "next-auth";
+import LoginBtn from "@/components/login-btn";
+import { authOptions } from "../options";
+import { redirect } from "next/navigation";
+
+export default async function WebApp() {
+  const session = await getServerSession(authOptions);
+  if (!session) redirect("/web-app/sign-in");
   return (
-    <div className="h-[100vh] flex items-center justify-center">
-      <h1 className="text-9xl pb-24">Web APP</h1>
-      <p className="text-3xl">This is the web app.</p>
+    <div>
+      <h1>Hello {session?.user?.name}</h1>
     </div>
   );
 }

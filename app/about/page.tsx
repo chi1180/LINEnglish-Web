@@ -145,13 +145,13 @@ export default function About() {
                 <br />
                 And make easily to continue.
               </p>
-              {/* To play store link button */}
+              {/* To LINE official account link button */}
               <a
                 className="bg-white my-6 h-20 w-48 rounded-md cursor-pointer hover:opacity-60 grid place-content-center"
                 href="/"
               >
-                <h3 className="text-2xl text-(--primary) tracking-wider">
-                  Play store
+                <h3 className="text-2xl text-(--primary) text-center tracking-wider">
+                  LINE official account
                 </h3>
               </a>
             </div>
