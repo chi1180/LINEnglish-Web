@@ -1,11 +1,13 @@
 "use client";
 
+import Button from "@/components/Button";
 import Header from "@/components/header";
+import { HeaderSections } from "@/components/props";
 
 export default function Home() {
   return (
     <>
-      <Header />
+      <Header sections={HeaderSections("LP")} />
 
       {/* Top image view */}
       <section className="w-full h-[calc(100vh-7rem)] relative *:absolute">
@@ -22,18 +24,17 @@ export default function Home() {
               </h3>
             </div>
 
-            <div className="inset-0 flex justify-end gap-8 md:gap-16 mt-48 *:h-20 *:w-full *:max-w-48 *:rounded-md *:cursor-pointer *:hover:opacity-60 *:grid *:place-content-center">
-              {/* To about page link button */}
-              <a className="bg-white" href="/about">
-                <h3 className="text-2xl text-(--primary) tracking-wider">
-                  About
-                </h3>
-              </a>
+            <div className="inset-0 flex justify-end gap-8 md:gap-16 mt-48 *:w-full *:max-w-48">
+              {/* {/* To about page link button */}
+              <Button type="link" href="/about" fill={false} text="About" />
 
               {/* To contacts page link button */}
-              <a className="bg-(--primary)" href="/contacts">
-                <h3 className="text-2xl text-white tracking-wider">Contacts</h3>
-              </a>
+              <Button
+                type="link"
+                href="/contacts"
+                fill={true}
+                text="Contacts"
+              />
             </div>
           </div>
         </div>

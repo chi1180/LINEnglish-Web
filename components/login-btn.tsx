@@ -17,22 +17,23 @@ export default function LoginBtn() {
     setImageSrc(IMAGES.press);
 
     setTimeout(() => {
-      signIn("line", { callbackUrl: "http://localhost:3000/web-app" });
+      signIn("line", {
+        callbackUrl: process.env.NEXT_PUBLIC_AUTH_CALLBACK_URL,
+      });
     }, 250);
   };
 
   return (
-    <div className="w-full h-[100vh] grid place-content-center">
-      <Image
-        src={imageSrc}
-        alt="Login with LINE"
-        id="login-btn-image"
-        onMouseEnter={() => setImageSrc(IMAGES.hover)}
-        onMouseLeave={() => setImageSrc(IMAGES.base)}
-        onClick={clickedHundler}
-        width={274}
-        height={79}
-      />
-    </div>
+    <Image
+      src={imageSrc}
+      alt="Login with LINE"
+      id="login-btn-image"
+      onMouseEnter={() => setImageSrc(IMAGES.hover)}
+      onMouseLeave={() => setImageSrc(IMAGES.base)}
+      onClick={clickedHundler}
+      width={274}
+      height={79}
+      className="cursor-pointer"
+    />
   );
 }

@@ -2,11 +2,13 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
+import type { HeaderProps } from "./props";
 
-export default function Header() {
-  const [selected, setSelected] = useState("/");
+export default function Header({ sections }: HeaderProps) {
+  /* Type of selected state is url path of each sections. */
+  const [selected, setSelected] = useState(sections[0].path);
   useEffect(() => {
-    setSelected(getSelectedLinkPath());
+    setSelected(getSelectedLinkPath({ sections }) || "");
 
     if (typeof window !== "undefined") {
       window.addEventListener("scroll", scrolledHandler);
@@ -15,7 +17,7 @@ export default function Header() {
     return () => {
       window.removeEventListener("scroll", scrolledHandler);
     };
-  }, []);
+  }, [sections]);
 
   const [navOpened, setNavOpened] = useState(false);
 
@@ -27,7 +29,7 @@ export default function Header() {
       </div>
 
       <div
-        className={`md:hidden h-2/3 aspect-square relative *:absolute *:w-full *:h-0.75 *:transition-all *:duration-300 ${navOpened ? "*:bg-(--primary) translate-y-4" : "*:bg-(--text-primary)"}`}
+        className={`md:hidden h-2/3 aspect-square relative *:absolute *:w-full *:h-0.75 *:transition-all *:duration-300 ${navOpened ? "*:bg-(--primary) translate-y-4" : "*:bg-(--text)"}`}
         onClick={() => setNavOpened(!navOpened)}
         onKeyUp={() => {}}
       >
@@ -39,13 +41,13 @@ export default function Header() {
         className={`md:block ${navOpened ? "block absolute top-32 right-0 bg-white shadow-md rounded-l-md h-auto px-2 py-4" : "hidden h-full"}`}
       >
         <ol className="h-full items-center gap-8 flex-col md:flex-row flex">
-          {["Home", "About", "Contacts"].map((item, index) => (
-            <li key={index.toString()}>
+          {sections.map(({ name, path }) => (
+            <li key={path}>
               <Link
-                href={item === "Home" ? "/" : `/${item.toLowerCase()}`}
-                className={`${selected === item.toLowerCase() ? "text-(--primary)" : ""} text-2xl`}
+                href={path}
+                className={`${selected === path ? "text-(--primary)" : ""} text-2xl`}
               >
-                {item}
+                {name}
               </Link>
             </li>
           ))}
@@ -57,13 +59,11 @@ export default function Header() {
 
 //---  < Set selected link path />  ---//
 
-function getSelectedLinkPath() {
+function getSelectedLinkPath({ sections }: HeaderProps) {
   if (typeof window !== "undefined") {
     const pathname = window.location.pathname;
-    if (pathname === "/") return "home";
-    return pathname.replace("/", "");
+    return sections.filter(({ name, path }) => path === pathname)[0].path;
   }
-  return "/";
 }
 
 //---  < Set shadow when scrolled function />  ---//

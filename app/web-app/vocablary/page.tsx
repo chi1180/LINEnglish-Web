@@ -1,0 +1,100 @@
+"use client";
+
+import Button from "@/components/Button";
+import Header from "@/components/header";
+import { HeaderSections } from "@/components/props";
+import type { DictApiResponseCase } from "@/lib/dictionary/data_types";
+import { getVocabData } from "@/lib/dictionary/getData";
+import { useEffect, useState } from "react";
+import toast from "react-hot-toast";
+
+export default function Vocablary() {
+  const [vocabData, setVocabData] = useState<DictApiResponseCase[] | []>([]);
+  const [btnAble, setBtnAble] = useState(true);
+
+  useEffect(() => {
+    if (typeof window !== "undefined") {
+      const vocabDataKey =
+        process.env.NEXT_PUBLIC_FORMATTED_VOCABLARY_DATA_KEY || "";
+      const existsData = localStorage.getItem(vocabDataKey);
+      if (existsData) {
+        if (JSON.parse(existsData).length > 0) {
+          setVocabData(JSON.parse(existsData));
+          toast.success("Exists data were loaded.");
+        }
+      }
+    }
+  }, []);
+
+  useEffect(() => {
+    if (typeof window !== "undefined") {
+      const vocabDataKey =
+        process.env.NEXT_PUBLIC_FORMATTED_VOCABLARY_DATA_KEY || "";
+      const formattedVocabData = JSON.stringify(vocabData);
+
+      localStorage.setItem(vocabDataKey, formattedVocabData);
+    }
+  }, [vocabData]);
+
+  function buttonHandler() {
+    const vocabInp = document.getElementById("vocab-input") as HTMLInputElement;
+    const word = vocabInp.value.trim();
+    if (word === "") {
+      toast.error("Please enter some vocablary.");
+    } else if (word.includes(" ")) {
+      toast.error("Please enter only one vocablary.");
+    } else if (vocabData.filter((vocab) => vocab.word === word).length > 0) {
+      toast.error("This word is already exists.");
+    } else {
+      setBtnAble(false);
+
+      getVocabData(word).then((result) => {
+        if (result.status === 200) {
+          toast.success(result.message);
+          console.log(
+            `[--Info--] ${result.message} @ buttonHandler\n${JSON.stringify(result.result)}`,
+          );
+
+          if (result.result) {
+            setVocabData(vocabData.concat(result.result as never));
+            toast.success("New vocablary data were saved!");
+          }
+        } else {
+          toast.error(result.message);
+          console.log(
+            `[--ERROR--] ${result.message} @ buttonHandler\n${JSON.stringify(result.result)}`,
+          );
+        }
+        setBtnAble(true);
+      });
+    }
+  }
+
+  return (
+    <>
+      <Header sections={HeaderSections("APP")} />
+
+      {/* top section */}
+      <div className="w-screen h-[calc(100vh-7rem)] flex flex-col items-center justify-center">
+        <div className="flex items-center gap-2">
+          <h3 className="text-2xl pb-0.5">Vocablary</h3>
+          <input
+            type="text"
+            id="vocab-input"
+            placeholder="Enter new vocablary here"
+            className="text-2xl p-2 shadow-md focus:outline-0 border-2 focus:border-(--primary) border-gray-200 rounded-md"
+          />
+        </div>
+
+        <Button
+          type="button"
+          fill={true}
+          text="Get mean"
+          action={() => buttonHandler()}
+          className="my-12"
+          disable={!btnAble}
+        />
+      </div>
+    </>
+  );
+}

@@ -1,12 +1,14 @@
+import Button from "@/components/Button";
 import Header from "@/components/header";
+import { HeaderSections } from "@/components/props";
 import Link from "next/link";
 
 export default function About() {
   return (
     <>
-      <Header />
+      <Header sections={HeaderSections("LP")} />
 
-      <section className="p-4 md:p-16 lg:p-32 py-32 bg-(--text-primary)">
+      <section className="p-4 md:p-16 lg:p-32 py-32 bg-(--text)">
         <div className="max-w-[1200px] mx-auto">
           {/* Title */}
           <h1 className="text-7xl md:text-9xl font-bold text-(--primary)">
@@ -132,12 +134,7 @@ export default function About() {
                 Manage English vocabulary
               </p>
               {/* To web app link button */}
-              <a
-                className="bg-(--primary) my-6 h-20 w-48 rounded-md cursor-pointer hover:opacity-60 grid place-content-center"
-                href="/web-app"
-              >
-                <h3 className="text-2xl text-white tracking-wider">Sign in</h3>
-              </a>
+              <Button type="link" href="/web-app" fill={true} text="Sign in" />
 
               <p className="text-3xl pt-12">- LINE official account -</p>
               <p className="text-2xl pt-6 leading-10">
@@ -146,14 +143,12 @@ export default function About() {
                 And make easily to continue.
               </p>
               {/* To LINE official account link button */}
-              <a
-                className="bg-white my-6 h-20 w-48 rounded-md cursor-pointer hover:opacity-60 grid place-content-center"
+              <Button
+                type="link"
                 href="/"
-              >
-                <h3 className="text-2xl text-(--primary) text-center tracking-wider">
-                  LINE official account
-                </h3>
-              </a>
+                fill={false}
+                text="LINE official account"
+              />
             </div>
           </div>
         </div>
