@@ -1,3 +1,6 @@
+//---  < Data type for lib functions />  ---//
+
+/* Response data type of free dictionary API */
 export type DictApiResponseCase = {
   word: string;
   phonetic: string;

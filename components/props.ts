@@ -1,5 +1,6 @@
 //---  < Components props types />  ---//
 
+import type { DictApiResponseCase } from "@/lib/data_types";
 import type { DOMAttributes, MouseEventHandler } from "react";
 
 export type HeaderProps = {
@@ -17,6 +18,10 @@ export type ButtonProps = {
   disable?: boolean;
   href?: string;
   className?: string;
+};
+
+export type VocabListProps = {
+  vocabData: DictApiResponseCase[];
 };
 
 //---  < Props data />  ---//

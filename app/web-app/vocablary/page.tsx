@@ -3,7 +3,8 @@
 import Button from "@/components/Button";
 import Header from "@/components/header";
 import { HeaderSections } from "@/components/props";
-import type { DictApiResponseCase } from "@/lib/dictionary/data_types";
+import VocabList from "@/components/VocabList";
+import type { DictApiResponseCase } from "@/lib/data_types";
 import { getVocabData } from "@/lib/dictionary/getData";
 import { useEffect, useState } from "react";
 import toast from "react-hot-toast";
@@ -56,7 +57,7 @@ export default function Vocablary() {
           );
 
           if (result.result) {
-            setVocabData(vocabData.concat(result.result as never));
+            setVocabData(result.result.concat(vocabData));
             toast.success("New vocablary data were saved!");
           }
         } else {
@@ -65,6 +66,8 @@ export default function Vocablary() {
             `[--ERROR--] ${result.message} @ buttonHandler\n${JSON.stringify(result.result)}`,
           );
         }
+
+        vocabInp.value = "";
         setBtnAble(true);
       });
     }
@@ -75,8 +78,8 @@ export default function Vocablary() {
       <Header sections={HeaderSections("APP")} />
 
       {/* top section */}
-      <div className="w-screen h-[calc(100vh-7rem)] flex flex-col items-center justify-center">
-        <div className="flex items-center gap-2">
+      <div className="w-screen py-44 flex flex-col items-center justify-center">
+        <div className="flex items-center gap-4">
           <h3 className="text-2xl pb-0.5">Vocablary</h3>
           <input
             type="text"
@@ -94,6 +97,8 @@ export default function Vocablary() {
           className="my-12"
           disable={!btnAble}
         />
+
+        <VocabList vocabData={vocabData} />
       </div>
     </>
   );
