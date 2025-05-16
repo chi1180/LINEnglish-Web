@@ -1,7 +1,7 @@
 //---  < Components props types />  ---//
 
 import type { DictApiResponseCase } from "@/lib/data_types";
-import type { DOMAttributes, MouseEventHandler } from "react";
+import type { MouseEventHandler } from "react";
 
 export type HeaderProps = {
   sections: {
