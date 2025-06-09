@@ -9,14 +9,14 @@ import { getVocabData } from "@/lib/dictionary/getData";
 import { useEffect, useState } from "react";
 import toast from "react-hot-toast";
 
-export default function Vocablary() {
+export default function Vocabulary() {
   const [vocabData, setVocabData] = useState<DictApiResponseCase[] | []>([]);
   const [btnAble, setBtnAble] = useState(true);
 
   useEffect(() => {
     if (typeof window !== "undefined") {
       const vocabDataKey =
-        process.env.NEXT_PUBLIC_FORMATTED_VOCABLARY_DATA_KEY || "";
+        process.env.NEXT_PUBLIC_FORMATTED_VOCABULARY_DATA_KEY || "";
       const existsData = localStorage.getItem(vocabDataKey);
       if (existsData) {
         if (JSON.parse(existsData).length > 0) {
@@ -30,7 +30,7 @@ export default function Vocablary() {
   useEffect(() => {
     if (typeof window !== "undefined") {
       const vocabDataKey =
-        process.env.NEXT_PUBLIC_FORMATTED_VOCABLARY_DATA_KEY || "";
+        process.env.NEXT_PUBLIC_FORMATTED_VOCABULARY_DATA_KEY || "";
       const formattedVocabData = JSON.stringify(vocabData);
 
       localStorage.setItem(vocabDataKey, formattedVocabData);
@@ -41,9 +41,9 @@ export default function Vocablary() {
     const vocabInp = document.getElementById("vocab-input") as HTMLInputElement;
     const word = vocabInp.value.trim();
     if (word === "") {
-      toast.error("Please enter some vocablary.");
+      toast.error("Please enter some vocabulary.");
     } else if (word.includes(" ")) {
-      toast.error("Please enter only one vocablary.");
+      toast.error("Please enter only one vocabulary.");
     } else if (vocabData.filter((vocab) => vocab.word === word).length > 0) {
       toast.error("This word is already exists.");
     } else {
@@ -58,7 +58,7 @@ export default function Vocablary() {
 
           if (result.result) {
             setVocabData(result.result.concat(vocabData));
-            toast.success("New vocablary data were saved!");
+            toast.success("New vocabulary data were saved!");
           }
         } else {
           toast.error(result.message);
@@ -79,13 +79,13 @@ export default function Vocablary() {
 
       {/* top section */}
       <div className="w-screen py-44 flex flex-col items-center justify-center">
-        <div className="flex items-center gap-4">
-          <h3 className="text-2xl pb-0.5">Vocablary</h3>
+        <div className="flex flex-col md:flex-row items-center gap-4">
+          <h3 className="text-2xl pb-0.5">Vocabulary</h3>
           <input
             type="text"
             id="vocab-input"
-            placeholder="Enter new vocablary here"
-            className="text-2xl p-2 shadow-md focus:outline-0 border-2 focus:border-(--primary) border-gray-200 rounded-md"
+            placeholder="Enter new vocabulary here"
+            className="text-2xl p-2 shadow-md focus:outline-0 border-2 focus:border-(--primary) border-gray-200 rounded-md max-w-screen"
           />
         </div>
 

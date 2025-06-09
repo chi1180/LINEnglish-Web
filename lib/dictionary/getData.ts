@@ -2,9 +2,9 @@ import type { DictApiResponseCase } from "./data_types";
 
 const DICTIONARY_END_POINT = process.env.NEXT_PUBLIC_DICTIONARY_END_POINT || "";
 
-async function getVocabData(vocablary: string) {
+async function getVocabData(vocabulary: string) {
   try {
-    const response = await fetch(`${DICTIONARY_END_POINT}${vocablary}`);
+    const response = await fetch(`${DICTIONARY_END_POINT}${vocabulary}`);
     const result: DictApiResponseCase[] = await response.json();
 
     if (result.length > 0) {

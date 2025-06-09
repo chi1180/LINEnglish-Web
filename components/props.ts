@@ -51,8 +51,8 @@ export function HeaderSections(page_type: "LP" | "APP") {
           path: "/web-app",
         },
         {
-          name: "Vocablary",
-          path: "/web-app/vocablary",
+          name: "vocabulary",
+          path: "/web-app/vocabulary",
         },
         {
           name: "Setting",

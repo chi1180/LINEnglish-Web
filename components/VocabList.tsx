@@ -66,7 +66,7 @@ export function VocabList({ data }: VocabListProps) {
               Pronunciation
             </h3>
 
-            {item.phonetic && (
+            {item.phonetic && item.phonetics?.length < 1 && (
               <div className="flex items-center gap-2">
                 <code className="bg-muted px-2 py-1 rounded text-sm font-mono">
                   {item.phonetic}
