@@ -1,4 +1,4 @@
-import type { DictApiResponseCase } from "./data_types";
+import type { DictApiResponseCase } from "../data_types";
 
 const DICTIONARY_END_POINT = process.env.NEXT_PUBLIC_DICTIONARY_END_POINT || "";
 
