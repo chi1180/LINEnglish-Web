@@ -21,7 +21,7 @@ export type ButtonProps = {
 };
 
 export type VocabListProps = {
-  vocabData: DictApiResponseCase[];
+  data: DictApiResponseCase[];
 };
 
 //---  < Props data />  ---//

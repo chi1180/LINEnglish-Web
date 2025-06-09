@@ -3,7 +3,7 @@
 import Button from "@/components/Button";
 import Header from "@/components/header";
 import { HeaderSections } from "@/components/props";
-import VocabList from "@/components/VocabList";
+import { VocabList } from "@/components/VocabList";
 import type { DictApiResponseCase } from "@/lib/data_types";
 import { getVocabData } from "@/lib/dictionary/getData";
 import { useEffect, useState } from "react";
@@ -98,7 +98,7 @@ export default function Vocablary() {
           disable={!btnAble}
         />
 
-        <VocabList vocabData={vocabData} />
+        <VocabList data={vocabData} />
       </div>
     </>
   );

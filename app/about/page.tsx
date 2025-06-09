@@ -8,7 +8,7 @@ export default function About() {
     <>
       <Header sections={HeaderSections("LP")} />
 
-      <section className="p-4 md:p-16 lg:p-32 py-32 bg-(--text)">
+      <section className="p-4 md:p-16 lg:p-32 py-32 !bg-(--text)">
         <div className="max-w-[1200px] mx-auto">
           {/* Title */}
           <h1 className="text-7xl md:text-9xl font-bold text-(--primary)">
@@ -137,7 +137,7 @@ export default function About() {
               <Button type="link" href="/web-app" fill={true} text="Sign in" />
 
               <p className="text-3xl pt-12">- LINE official account -</p>
-              <p className="text-2xl pt-6 leading-10">
+              <p className="text-2xl py-6 leading-10">
                 Incorporate English learning into your life.
                 <br />
                 And make easily to continue.

@@ -5,7 +5,7 @@ export default function Button(props: ButtonProps) {
   const style = {
     parent: [
       props.className,
-      `h-20 w-48 rounded-md cursor-pointer hover:opacity-60 grid place-content-center ${props.fill ? "bg-(--primary)" : "bg-white"} ${props?.disable ? "opacity-60" : ""}`,
+      `h-20 w-48 rounded-md cursor-pointer hover:opacity-60 grid place-content-center font-medium ${props.fill ? "bg-(--primary)" : "bg-white"} ${props?.disable ? "opacity-60" : ""}`,
     ].join(" "),
     child: `text-center text-2xl tracking-wider ${props.fill ? "text-white" : "text-(--primary)"}`,
   };
