@@ -1,7 +1,8 @@
 //---  < Components props types />  ---//
 
-import type { DictApiResponseCase } from "@/lib/data_types";
-import type { MouseEventHandler } from "react";
+import type { DictApiResponseCase, LineUserProf } from "@/lib/data_types";
+import type { MouseEventHandler, PropsWithChildren } from "react";
+import type { LineUserInfo } from "@/lib/data_types";
 
 export type HeaderProps = {
   sections: {
@@ -11,7 +12,7 @@ export type HeaderProps = {
 };
 
 export type ButtonProps = {
-  fill: boolean;
+  fill?: boolean;
   type: "button" | "link";
   text: string;
   action?: MouseEventHandler<HTMLButtonElement>;
@@ -22,6 +23,20 @@ export type ButtonProps = {
 
 export type VocabListProps = {
   data: DictApiResponseCase[];
+};
+
+export type AccountProfProps = {
+  user_info: LineUserInfo;
+  access_token: string;
+};
+
+export type ItemContainerProps = PropsWithChildren<{
+  title: string;
+  className?: string;
+}>;
+
+export type AccountManageBtnProps = {
+  btn_type: "login" | "logout";
 };
 
 //---  < Props data />  ---//

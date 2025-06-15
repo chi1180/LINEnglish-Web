@@ -1,4 +1,5 @@
-import type { Session, AuthOptions } from "next-auth";
+import type { AuthOptions } from "next-auth";
+import type { ExtendedSession } from "@/lib/data_types";
 import type { JWT } from "next-auth/jwt";
 import LineProvider from "next-auth/providers/line";
 
@@ -8,17 +9,6 @@ interface ExtendedJWT extends JWT {
   lineIdToken?: string;
   lineTokenExpires?: number;
   lineUserId?: string;
-}
-
-interface ExtendedSession extends Session {
-  lineAccessToken?: string;
-  user: {
-    id?: string;
-    name?: string | null;
-    email?: string | null;
-    image?: string | null;
-    lineUserId?: string;
-  };
 }
 
 interface LineResponseType {

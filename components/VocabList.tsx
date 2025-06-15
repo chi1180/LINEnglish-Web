@@ -8,6 +8,7 @@ import { Separator } from "@/components/ui/separator";
 import { Play, Volume2, AlertCircle } from "lucide-react";
 import type { VocabListProps } from "./props";
 import type { DictApiResponseCase } from "@/lib/data_types";
+import ItemContainer from "./ItemContainer";
 
 export function VocabList({ data }: VocabListProps) {
   const [playingAudio, setPlayingAudio] = useState<string | null>(null);
@@ -53,11 +54,7 @@ export function VocabList({ data }: VocabListProps) {
   );
 
   const renderWordEntry = (item: DictApiResponseCase) => (
-    <fieldset className="border border-border rounded-lg p-6 bg-card">
-      <legend className="px-2 text-2xl font-bold text-foreground">
-        {item.word}
-      </legend>
-
+    <ItemContainer title={item.word}>
       <div className="space-y-6">
         {/* Phonetics Section */}
         {(item.phonetic || item.phonetics?.length > 0) && (
@@ -187,7 +184,7 @@ export function VocabList({ data }: VocabListProps) {
           </div>
         )}
       </div>
-    </fieldset>
+    </ItemContainer>
   );
 
   return (

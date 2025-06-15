@@ -1,3 +1,5 @@
+import type { Session } from "next-auth";
+
 //---  < Data type for lib functions />  ---//
 
 /* Response data type of free dictionary API */
@@ -24,3 +26,25 @@ export type DictApiResponseCase = {
   message?: string;
   resolution?: string;
 };
+
+export interface ExtendedSession extends Session {
+  lineAccessToken?: string;
+  user: LineUserInfo;
+}
+
+export interface LineUserInfo {
+  id?: string;
+  name?: string | null;
+  email?: string | null;
+  image?: string | null;
+  lineUserId?: string;
+}
+
+export interface LineUserProf {
+  userId: string;
+  displayName: string;
+  statusMessage: string;
+  pictureUrl: string;
+}
+
+// profile.line-scdn.net
