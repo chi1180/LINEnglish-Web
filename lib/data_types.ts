@@ -41,10 +41,26 @@ export interface LineUserInfo {
 }
 
 export interface LineUserProf {
-  userId: string;
-  displayName: string;
-  statusMessage: string;
-  pictureUrl: string;
+  userId?: string | null;
+  displayName?: string | null;
+  statusMessage?: string | null;
+  pictureUrl?: string | null;
 }
 
-// profile.line-scdn.net
+export interface LineMessagingStyle {
+  to: string;
+  messages: {
+    type: string;
+    text: string;
+  }[];
+}
+
+export interface SendMessageVal {
+  access_token: string;
+  contents: LineMessagingStyle[];
+}
+
+export interface ApiResponseStyle {
+  status: "succeeded" | "failed" | "no_friend";
+  message: string;
+}

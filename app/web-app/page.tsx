@@ -23,7 +23,7 @@ export default function WebApp() {
       <Header sections={HeaderSections("APP")} />
 
       <main className="p-12">
-        <ItemContainer title="Account" className="w-fit">
+        <ItemContainer title="Account" className="w-full">
           {session ? (
             <AccountProfile
               user_info={extendedSession.user}

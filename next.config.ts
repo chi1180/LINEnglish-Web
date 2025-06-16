@@ -20,6 +20,10 @@ const nextConfig: NextConfig = {
         protocol: "https",
         hostname: "fonts.googleapis.com",
       },
+      {
+        protocol: "https",
+        hostname: "scdn.line-apps.com",
+      },
     ],
   },
 };

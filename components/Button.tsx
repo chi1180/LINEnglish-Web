@@ -14,6 +14,7 @@ export default function Button(props: ButtonProps) {
     return (
       <button
         type="button"
+        title={props.title}
         onClick={props.action}
         className={style.parent}
         disabled={props.disable}
@@ -25,7 +26,11 @@ export default function Button(props: ButtonProps) {
 
   if (props.type === "link") {
     return (
-      <Link href={props.href || ""} className={style.parent}>
+      <Link
+        href={props.href || ""}
+        className={style.parent}
+        title={props.title}
+      >
         <h3 className={style.child}>{props.text}</h3>
       </Link>
     );

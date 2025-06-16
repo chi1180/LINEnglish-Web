@@ -5,20 +5,53 @@ import type { AccountProfProps } from "./props";
 import AccountManageBtn from "./account-manage-btn";
 import { getAccountProfile } from "@/lib/account_utils";
 import { useEffect, useState } from "react";
-import type { LineUserProf } from "@/lib/data_types";
+import type { ApiResponseStyle, LineUserProf } from "@/lib/data_types";
+import Button from "./Button";
+import Link from "next/link";
+import { addUserinfo, checkUserinfo } from "@/lib/db/user";
+import type { Database } from "@/lib/db/supabase_db_types";
 
 export default function AccountProfile({
   user_info,
   access_token,
 }: AccountProfProps) {
   const [userInfo, setUserInfo] = useState<LineUserProf | undefined>();
+  const [sendProcessing, setSendProcessing] = useState(false);
 
   useEffect(() => {
     try {
-      getAccountProfile(access_token).then((result) => {
-        if (result) {
-          setUserInfo(result);
-          console.log(`[--DEBUG--] result is ${JSON.stringify(result)}`);
+      checkUserinfo(user_info.lineUserId || "").then((result) => {
+        // console.log(
+        // `[--DEBUG--] checkUserinfo result is ${JSON.stringify(result)}`,
+        // );
+
+        if (result.length > 0) {
+          const gotUserInfo = {
+            userId: user_info.lineUserId,
+            displayName: user_info.name,
+            statusMessage: result.at(0)?.status_message,
+            pictureUrl: user_info.image,
+          };
+          setUserInfo(gotUserInfo);
+        } else {
+          getAccountProfile(access_token).then((result) => {
+            if (result) {
+              setUserInfo(result);
+              // console.log(`[--DEBUG--] result is ${JSON.stringify(result)}`);
+              const formattedForDB: Database["public"]["Tables"]["users"]["Insert"] =
+                {
+                  display_name: result.displayName,
+                  line_user_id: result.userId,
+                  picture_url: result.pictureUrl,
+                  status_message: result.statusMessage,
+                };
+              addUserinfo(formattedForDB).then((result) => {
+                console.log(
+                  `[--DEBUG--] addUserinfo result is ${JSON.stringify(result)}`,
+                );
+              });
+            }
+          });
         }
       });
     } catch (error) {
@@ -26,24 +59,102 @@ export default function AccountProfile({
         `[--ERROR--] An error occared in AccountProfile() as : ${error}`,
       );
     }
-  }, [access_token]);
+  }, [access_token, user_info.image, user_info.lineUserId, user_info.name]);
+
+  const testMessageHundler = () => {
+    try {
+      setSendProcessing(true);
+
+      const request_contents = [
+        {
+          to: userInfo?.userId || "",
+          messages: [
+            {
+              type: "text",
+              text: "It's a test message.\nIf you could see this message after you clicked [Test message] button in web site, It means our try ware sucseeded.🎉",
+            },
+          ],
+        },
+      ];
+
+      fetch("/api/messaging", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify(request_contents),
+      }).then(async (response) => {
+        if (response.ok) {
+          const result = (await response.json()) as ApiResponseStyle;
+          // console.log(
+          // `[--DEBUG--] sendMessage result is : ${JSON.stringify(result)}`,
+          // );
+          if (result.status === "succeeded") {
+            alert(
+              "We send a test message for you successfly😀\nLet's check your LINE message!",
+            );
+          } else {
+            const messages = {
+              failed: "Something went wrong🤖\nPlease try again late😢",
+              no_friend:
+                "You are not friend of LINEnglish official account.\nPlease make us as a your friend on LINE😩",
+            };
+            alert(messages[result.status]);
+          }
+        }
+      });
+    } catch (error) {
+      console.log(
+        `[--ERROR--] An error occared in testMessage Hundler as : ${error}`,
+      );
+    } finally {
+      setSendProcessing(false);
+    }
+  };
 
   return (
-    <div className="w-full min-w-[400px] aspect-[3/4] rounded-md shadow-md flex flex-col items-center justify-center gap-24">
-      <div className="w-full bg-cover bg-center flex flex-col items-center gap-12">
-        <Image
-          src={user_info.image || ""}
-          width={124}
-          height={124}
-          className="rounded-full"
-          alt="User profile image"
-        />
-        <h3 className="text-3xl">{user_info.name}</h3>
-        <span className="bg-primary h-0.5 w-1/3 -my-6" />
-        {userInfo && <p>{userInfo.statusMessage}</p>}
+    <div className="w-full min-w-[400px] flex flex-col gap-12 sm:flex-row">
+      <div className="w-full max-w-[600] aspect-[3/4] rounded-md shadow-md flex flex-col items-center justify-center gap-24">
+        <div className="w-full bg-cover bg-center flex flex-col items-center gap-12">
+          <Image
+            src={user_info.image || ""}
+            width={124}
+            height={124}
+            className="rounded-full"
+            alt="User profile image"
+          />
+          <h3 className="text-3xl">{user_info.name}</h3>
+          <span className="bg-primary h-0.5 w-1/3 -my-6" />
+          {userInfo && <p>{userInfo.statusMessage}</p>}
+        </div>
+
+        <AccountManageBtn btn_type="logout" />
       </div>
 
-      <AccountManageBtn btn_type="logout" />
+      <div className="w-full h-full">
+        <ol className="flex flex-col gap-6">
+          <li>
+            <Button
+              type="button"
+              text={sendProcessing ? "Now sending..." : "Test message"}
+              fill
+              title="Send a test message to your LINE account📨"
+              action={() => testMessageHundler()}
+              disable={sendProcessing}
+            />
+          </li>
+          <li>
+            <Link href="https://lin.ee/td3leEp" target="_blank">
+              <Image
+                src="https://scdn.line-apps.com/n/line_add_friends/btn/ja.png"
+                alt="Add as a friend"
+                width={144}
+                height={0}
+              />
+            </Link>
+          </li>
+        </ol>
+      </div>
     </div>
   );
 }

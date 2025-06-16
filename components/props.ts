@@ -1,6 +1,6 @@
 //---  < Components props types />  ---//
 
-import type { DictApiResponseCase, LineUserProf } from "@/lib/data_types";
+import type { DictApiResponseCase } from "@/lib/data_types";
 import type { MouseEventHandler, PropsWithChildren } from "react";
 import type { LineUserInfo } from "@/lib/data_types";
 
@@ -15,6 +15,7 @@ export type ButtonProps = {
   fill?: boolean;
   type: "button" | "link";
   text: string;
+  title?: string;
   action?: MouseEventHandler<HTMLButtonElement>;
   disable?: boolean;
   href?: string;

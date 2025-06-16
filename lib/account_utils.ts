@@ -7,7 +7,7 @@ async function getAccountProfile(access_token: string) {
 
   if (response.ok) {
     const result = await response.json();
-    console.log(`[--DEBUG--] response is : ${JSON.stringify(response)}`);
+    // console.log(`[--DEBUG--] response is : ${JSON.stringify(response)}`);
 
     return result;
   }
