@@ -1,7 +1,7 @@
 import Button from "@/components/Button";
+import Footer from "@/components/Footer";
 import Header from "@/components/header";
 import { HeaderSections } from "@/components/props";
-import Link from "next/link";
 
 export default function About() {
   return (
@@ -130,11 +130,11 @@ export default function About() {
             <h2 className="text-6xl text-white font-bold pb-12">Platform</h2>
             <div className="*:text-white">
               <p className="text-3xl">- Web app -</p>
-              <p className="text-2xl pt-6 leading-10">
+              <p className="text-2xl py-6 leading-10">
                 Manage English vocabulary
               </p>
               {/* To web app link button */}
-              <Button type="link" href="/web-app" fill={true} text="Sign in" />
+              <Button type="link" href="/web-app" fill={true} text="Web app" />
 
               <p className="text-3xl pt-12">- LINE official account -</p>
               <p className="text-2xl py-6 leading-10">
@@ -145,8 +145,7 @@ export default function About() {
               {/* To LINE official account link button */}
               <Button
                 type="link"
-                href="/"
-                fill={false}
+                href="https://lin.ee/td3leEp"
                 text="LINE official account"
               />
             </div>
@@ -154,62 +153,7 @@ export default function About() {
         </div>
       </section>
 
-      <footer className="w-full py-32 px-16 flex flex-col gap-24 lg:gap-0 md:flex-row text-center md:text-start items-center justify-around">
-        <div className="w-32 aspect-square bg-[url('/logo.png')] bg-cover bg-center" />
-        <div className="flex flex-col lg:flex-row gap-36 lg:gap-20">
-          <ol className="flex flex-col gap-4">
-            <p className="text-3xl pb-8">- Site location -</p>
-            {["Home", "About", "Contacts"].map((item, index) => (
-              <li key={index.toString()}>
-                <Link
-                  href={item === "Home" ? "/" : `/${item.toLowerCase()}`}
-                  className="text-2xl hover:text-(--primary) transion-all duration-300"
-                >
-                  {item}
-                </Link>
-              </li>
-            ))}
-          </ol>
-          <ol className="flex flex-col gap-4">
-            <p className="text-3xl pb-8">- Platform -</p>
-            <li>
-              <a
-                href="/web-app"
-                className="text-2xl hover:text-(--primary) transion-all duration-300"
-              >
-                Web app
-              </a>
-            </li>
-            <li>
-              <a
-                href="/"
-                className="text-2xl hover:text-(--primary) transion-all duration-300"
-              >
-                LINE official account
-              </a>
-            </li>
-          </ol>
-          <ol className="flex flex-col gap-4">
-            <p className="text-3xl pb-8">- Documents -</p>
-            <li>
-              <a
-                href="/documents/user-agreement"
-                className="text-2xl hover:text-(--primary) transion-all duration-300"
-              >
-                User agreement
-              </a>
-            </li>
-            <li>
-              <a
-                href="/documents/privacy-policy"
-                className="text-2xl hover:text-(--primary) transion-all duration-300"
-              >
-                Privacy policy
-              </a>
-            </li>
-          </ol>
-        </div>
-      </footer>
+      <Footer />
     </>
   );
 }

@@ -30,6 +30,7 @@ export default function Button(props: ButtonProps) {
         href={props.href || ""}
         className={style.parent}
         title={props.title}
+        target={props.target}
       >
         <h3 className={style.child}>{props.text}</h3>
       </Link>

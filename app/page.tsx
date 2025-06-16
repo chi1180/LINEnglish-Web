@@ -1,6 +1,7 @@
 "use client";
 
 import Button from "@/components/Button";
+import Footer from "@/components/Footer";
 import Header from "@/components/header";
 import { HeaderSections } from "@/components/props";
 
@@ -39,6 +40,8 @@ export default function Home() {
           </div>
         </div>
       </section>
+
+      <Footer />
     </>
   );
 }

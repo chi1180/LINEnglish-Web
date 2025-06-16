@@ -7,9 +7,10 @@ import { getAccountProfile } from "@/lib/account_utils";
 import { useEffect, useState } from "react";
 import type { ApiResponseStyle, LineUserProf } from "@/lib/data_types";
 import Button from "./Button";
-import Link from "next/link";
 import { addUserinfo, checkUserinfo } from "@/lib/db/user";
 import type { Database } from "@/lib/db/supabase_db_types";
+import { signOut } from "next-auth/react";
+import { initialClient } from "@/lib/db/initial";
 
 export default function AccountProfile({
   user_info,
@@ -112,6 +113,26 @@ export default function AccountProfile({
     }
   };
 
+  const goOffHandler = () => {
+    const conf = confirm("Are you want to go off LINEnglish?🧳");
+    if (conf && userInfo?.userId) {
+      const supabase = initialClient();
+      supabase
+        .from("users")
+        .delete()
+        .eq("line_user_id", userInfo?.userId)
+        .then((error) => {
+          if (error.error) {
+            console.log(
+              `[--ERROR--] In goOffHandler() as : ${JSON.stringify(error)}`,
+            );
+          } else {
+            signOut();
+          }
+        });
+    }
+  };
+
   return (
     <div className="w-full min-w-[400px] flex flex-col gap-12 sm:flex-row">
       <div className="w-full max-w-[600] aspect-[3/4] rounded-md shadow-md flex flex-col items-center justify-center gap-24">
@@ -132,7 +153,7 @@ export default function AccountProfile({
       </div>
 
       <div className="w-full h-full">
-        <ol className="flex flex-col gap-6">
+        <ol className="flex flex-col gap-12">
           <li>
             <Button
               type="button"
@@ -144,14 +165,24 @@ export default function AccountProfile({
             />
           </li>
           <li>
-            <Link href="https://lin.ee/td3leEp" target="_blank">
-              <Image
-                src="https://scdn.line-apps.com/n/line_add_friends/btn/ja.png"
-                alt="Add as a friend"
-                width={144}
-                height={0}
-              />
-            </Link>
+            <Button
+              type="link"
+              text="Add ofisial account"
+              fill
+              title="Add LINEnglish offisial account as your LINE friend😁"
+              href="https://lin.ee/td3leEp"
+              target="_blank"
+            />
+          </li>
+          <li>
+            <Button
+              type="button"
+              text="Go off"
+              fill
+              title="Go off LINEnglish service🫂"
+              className="bg-red-600"
+              action={() => goOffHandler()}
+            />
           </li>
         </ol>
       </div>

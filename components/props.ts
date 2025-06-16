@@ -3,6 +3,7 @@
 import type { DictApiResponseCase } from "@/lib/data_types";
 import type { MouseEventHandler, PropsWithChildren } from "react";
 import type { LineUserInfo } from "@/lib/data_types";
+import path from "node:path/posix";
 
 export type HeaderProps = {
   sections: {
@@ -20,6 +21,7 @@ export type ButtonProps = {
   disable?: boolean;
   href?: string;
   className?: string;
+  target?: string;
 };
 
 export type VocabListProps = {
@@ -43,40 +45,40 @@ export type AccountManageBtnProps = {
 //---  < Props data />  ---//
 
 export function HeaderSections(page_type: "LP" | "APP") {
-  switch (page_type) {
-    case "LP":
-      return [
-        {
-          name: "Home",
-          path: "/",
-        },
-        {
-          name: "About",
-          path: "/about",
-        },
-        {
-          name: "Contacts",
-          path: "/contacts",
-        },
-      ];
+  // switch (page_type) {
+  //   case "LP":
+  //     return [
+  //       {
+  //         name: "Home",
+  //         path: "/",
+  //       },
+  //       {
+  //         name: "About",
+  //         path: "/about",
+  //       },
+  //       {
+  //         name: "Contacts",
+  //         path: "/contacts",
+  //       },
+  //     ];
 
-    case "APP":
-      return [
-        {
-          name: "Dashboard",
-          path: "/web-app",
-        },
-        {
-          name: "vocabulary",
-          path: "/web-app/vocabulary",
-        },
-        {
-          name: "Setting",
-          path: "web-app/setting",
-        },
-      ];
+  //   case "APP":
+  return [
+    {
+      name: "Home",
+      path: "/",
+    },
+    {
+      name: "Dashboard",
+      path: "/web-app",
+    },
+    {
+      name: "vocabulary",
+      path: "/web-app/vocabulary",
+    },
+  ];
 
-    default:
-      return [];
-  }
+  //   default:
+  //     return [];
+  // }
 }

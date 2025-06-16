@@ -62,7 +62,8 @@ export default function Header({ sections }: HeaderProps) {
 function getSelectedLinkPath({ sections }: HeaderProps) {
   if (typeof window !== "undefined") {
     const pathname = window.location.pathname;
-    return sections.filter(({ name, path }) => path === pathname)[0].path;
+    const thisSection = sections.filter(({ name, path }) => path === pathname);
+    if (thisSection.length > 0) return thisSection[0].path;
   }
 }
 

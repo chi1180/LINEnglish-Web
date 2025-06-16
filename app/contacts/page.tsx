@@ -1,3 +1,4 @@
+import Footer from "@/components/Footer";
 import Header from "@/components/header";
 import { HeaderSections } from "@/components/props";
 
@@ -6,10 +7,11 @@ export default function Contacts() {
     <>
       <Header sections={HeaderSections("LP")} />
       <iframe
-        src="https://storm-balaur-bab.notion.site/ebd/1eb06429d04e80539025c15ee5808e3d"
-        className="w-full h-[calc(100vh-64px)]"
-        title="LINEnglish form"
+        src="https://docs.google.com/forms/d/e/1FAIpQLSd-ELssM_4X6lRDTBPD3BA_SXetyQyW_q4I3zDcafT57IwUxA/viewform?usp=dialog"
+        className="w-full h-screen"
+        title="Feedback form"
       />
+      <Footer />
     </>
   );
 }
