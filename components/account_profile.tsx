@@ -1,16 +1,16 @@
 "use client";
 
-import Image from "next/image";
-import type { AccountProfProps } from "./props";
-import AccountManageBtn from "./account-manage-btn";
 import { getAccountProfile } from "@/lib/account_utils";
-import { useEffect, useState } from "react";
 import type { ApiResponseStyle, LineUserProf } from "@/lib/data_types";
-import Button from "./Button";
-import { addUserinfo, checkUserinfo } from "@/lib/db/user";
-import type { Database } from "@/lib/db/supabase_db_types";
-import { signOut } from "next-auth/react";
 import { initialClient } from "@/lib/db/initial";
+import type { Database } from "@/lib/db/supabase_db_types";
+import { addUserinfo, checkUserinfo } from "@/lib/db/user";
+import { signOut } from "next-auth/react";
+import Image from "next/image";
+import { useEffect, useState } from "react";
+import AccountManageBtn from "./account-manage-btn";
+import Button from "./Button";
+import type { AccountProfProps } from "./props";
 
 export default function AccountProfile({
   user_info,
@@ -134,8 +134,8 @@ export default function AccountProfile({
   };
 
   return (
-    <div className="w-full min-w-[400px] flex flex-col gap-12 sm:flex-row">
-      <div className="w-full max-w-[600] aspect-[3/4] rounded-md shadow-md flex flex-col items-center justify-center gap-24">
+    <div className="w-full flex flex-col gap-8">
+      <div className="w-full min-w-[400] aspect-[3/4] rounded-md shadow-md flex flex-col items-center justify-center gap-24 py-12">
         <div className="w-full bg-cover bg-center flex flex-col items-center gap-12">
           <Image
             src={user_info.image || ""}
@@ -152,8 +152,8 @@ export default function AccountProfile({
         <AccountManageBtn btn_type="logout" />
       </div>
 
-      <div className="w-full h-full">
-        <ol className="flex flex-col gap-12">
+      <div className="w-full">
+        <ol className="flex flex-col items-center gap-8 *:w-full *:*:w-full">
           <li>
             <Button
               type="button"
@@ -162,12 +162,13 @@ export default function AccountProfile({
               title="Send a test message to your LINE account📨"
               action={() => testMessageHundler()}
               disable={sendProcessing}
+              className="w-full"
             />
           </li>
           <li>
             <Button
               type="link"
-              text="Add ofisial account"
+              text="Add official account"
               fill
               title="Add LINEnglish offisial account as your LINE friend😁"
               href="https://lin.ee/td3leEp"

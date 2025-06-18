@@ -6,12 +6,14 @@ import { HeaderSections } from "@/components/props";
 import { VocabList } from "@/components/VocabList";
 import type { DictApiResponseCase } from "@/lib/data_types";
 import { getVocabData } from "@/lib/dictionary/getData";
-import { useEffect, useState } from "react";
+import { useEffect, useId, useState } from "react";
 import toast from "react-hot-toast";
 
 export default function Vocabulary() {
   const [vocabData, setVocabData] = useState<DictApiResponseCase[] | []>([]);
   const [btnAble, setBtnAble] = useState(true);
+
+  const vocabInpId = useId();
 
   useEffect(() => {
     if (typeof window !== "undefined") {
@@ -38,7 +40,7 @@ export default function Vocabulary() {
   }, [vocabData]);
 
   function buttonHandler() {
-    const vocabInp = document.getElementById("vocab-input") as HTMLInputElement;
+    const vocabInp = document.getElementById(vocabInpId) as HTMLInputElement;
     const word = vocabInp.value.trim();
     if (word === "") {
       toast.error("Please enter some vocabulary.");
@@ -83,7 +85,7 @@ export default function Vocabulary() {
           <h3 className="text-2xl pb-0.5">Vocabulary</h3>
           <input
             type="text"
-            id="vocab-input"
+            id={vocabInpId}
             placeholder="Enter new vocabulary here"
             className="text-2xl p-2 shadow-md focus:outline-0 border-2 focus:border-(--primary) border-gray-200 rounded-md max-w-screen"
           />
