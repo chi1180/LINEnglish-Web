@@ -6,6 +6,7 @@ import { HeaderSections } from "@/components/props";
 import { VocabList } from "@/components/VocabList";
 import type { DictApiResponseCase } from "@/lib/data_types";
 import { getVocabData } from "@/lib/dictionary/getData";
+import { IndexedDBManager } from "@/lib/indexedDB";
 import { useEffect, useId, useState } from "react";
 import toast from "react-hot-toast";
 
@@ -15,17 +16,26 @@ export default function Vocabulary() {
 
   const vocabInpId = useId();
 
+  const _indexedDB = new IndexedDBManager("linenglish", "vocabularies");
+
   useEffect(() => {
     if (typeof window !== "undefined") {
       const vocabDataKey =
         process.env.NEXT_PUBLIC_FORMATTED_VOCABULARY_DATA_KEY || "";
-      const existsData = localStorage.getItem(vocabDataKey);
-      if (existsData) {
-        if (JSON.parse(existsData).length > 0) {
-          setVocabData(JSON.parse(existsData));
-          toast.success("Exists data were loaded.");
+
+      _indexedDB.readAll().then((data) => {
+        if (data.length > 0) {
+          console.log(`[--DEBUG--] indexedDb data is ${JSON.stringify(data)}`);
+          // setVocabData(data);
         }
-      }
+      });
+
+      // if (existsData) {
+      // if (JSON.parse(existsData).length > 0) {
+      // setVocabData(JSON.parse(existsData));
+      // toast.success("Exists data were loaded.");
+      // }
+      // }
     }
   }, []);
 
@@ -35,7 +45,8 @@ export default function Vocabulary() {
         process.env.NEXT_PUBLIC_FORMATTED_VOCABULARY_DATA_KEY || "";
       const formattedVocabData = JSON.stringify(vocabData);
 
-      localStorage.setItem(vocabDataKey, formattedVocabData);
+      // _indexedDB.create(vocabData);
+      console.log(`[--DEBUG--] vocabData is ${vocabData}`);
     }
   }, [vocabData]);
 
@@ -58,7 +69,7 @@ export default function Vocabulary() {
             `[--Info--] ${result.message} @ buttonHandler\n${JSON.stringify(result.result)}`,
           );
 
-          if (result.result) {
+          if (result.result && result.result.length > 0) {
             setVocabData(result.result.concat(vocabData));
             toast.success("New vocabulary data were saved!");
           }

@@ -27,6 +27,14 @@ export type DictApiResponseCase = {
   resolution?: string;
 };
 
+export type VocabDataType = {
+  word: string;
+  added_at: Date;
+  last_questioned_at: Date;
+  correct_count: number;
+  question_count: number;
+};
+
 export interface ExtendedSession extends Session {
   lineAccessToken?: string;
   user: LineUserInfo;
