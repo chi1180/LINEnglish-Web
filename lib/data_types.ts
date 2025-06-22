@@ -29,8 +29,9 @@ export type DictApiResponseCase = {
 
 export type VocabDataType = {
   word: string;
-  added_at: Date;
-  last_questioned_at: Date;
+  data: DictApiResponseCase;
+  added_at: string;
+  last_questioned_at: string;
   correct_count: number;
   question_count: number;
 };

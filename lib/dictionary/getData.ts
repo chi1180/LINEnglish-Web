@@ -4,6 +4,10 @@ const DICTIONARY_END_POINT = process.env.NEXT_PUBLIC_DICTIONARY_END_POINT || "";
 
 async function getVocabData(vocabulary: string) {
   try {
+    // At first, check word table in Supabase DB
+    // TODO
+
+    // If couldn't find, fetch from dictionary API
     const response = await fetch(`${DICTIONARY_END_POINT}${vocabulary}`);
     const result: DictApiResponseCase[] = await response.json();
 

@@ -1,17 +1,19 @@
 "use client";
 
-import { useState } from "react";
+import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
-import { Badge } from "@/components/ui/badge";
 import { Separator } from "@/components/ui/separator";
-import { Play, Volume2, AlertCircle } from "lucide-react";
-import type { VocabListProps } from "./props";
 import type { DictApiResponseCase } from "@/lib/data_types";
+import { AlertCircle, Play, Volume2 } from "lucide-react";
+import { useState } from "react";
 import ItemContainer from "./ItemContainer";
+import type { VocabListProps } from "./props";
 
 export function VocabList({ data }: VocabListProps) {
   const [playingAudio, setPlayingAudio] = useState<string | null>(null);
+
+  console.log(`[--DEBUG--] ${data.reverse()}`);
 
   const playAudio = async (audioUrl: string) => {
     if (playingAudio === audioUrl) {

@@ -4,7 +4,7 @@ import Button from "@/components/Button";
 import Header from "@/components/header";
 import { HeaderSections } from "@/components/props";
 import { VocabList } from "@/components/VocabList";
-import type { DictApiResponseCase } from "@/lib/data_types";
+import type { DictApiResponseCase, VocabDataType } from "@/lib/data_types";
 import { getVocabData } from "@/lib/dictionary/getData";
 import { IndexedDBManager } from "@/lib/indexedDB";
 import { useEffect, useId, useState } from "react";
@@ -16,39 +16,27 @@ export default function Vocabulary() {
 
   const vocabInpId = useId();
 
-  const _indexedDB = new IndexedDBManager("linenglish", "vocabularies");
-
   useEffect(() => {
-    if (typeof window !== "undefined") {
-      const vocabDataKey =
-        process.env.NEXT_PUBLIC_FORMATTED_VOCABULARY_DATA_KEY || "";
+    const _indexedDB = new IndexedDBManager("linenglish", "vocabularies");
 
-      _indexedDB.readAll().then((data) => {
-        if (data.length > 0) {
-          console.log(`[--DEBUG--] indexedDb data is ${JSON.stringify(data)}`);
-          // setVocabData(data);
-        }
-      });
+    const vocabDataUpdata = () => {
+      if (typeof window !== "undefined") {
+        _indexedDB.readAll().then((data) => {
+          const savedVocabData = data as VocabDataType[];
+          if (savedVocabData.length > 0) {
+            console.log(
+              `[--DEBUG--] indexedDb data is ${JSON.stringify(savedVocabData)}`,
+            );
+            setVocabData(
+              savedVocabData.map((vd: VocabDataType) => vd.data).reverse(),
+            );
+          }
+        });
+      }
+    };
 
-      // if (existsData) {
-      // if (JSON.parse(existsData).length > 0) {
-      // setVocabData(JSON.parse(existsData));
-      // toast.success("Exists data were loaded.");
-      // }
-      // }
-    }
+    vocabDataUpdata();
   }, []);
-
-  useEffect(() => {
-    if (typeof window !== "undefined") {
-      const vocabDataKey =
-        process.env.NEXT_PUBLIC_FORMATTED_VOCABULARY_DATA_KEY || "";
-      const formattedVocabData = JSON.stringify(vocabData);
-
-      // _indexedDB.create(vocabData);
-      console.log(`[--DEBUG--] vocabData is ${vocabData}`);
-    }
-  }, [vocabData]);
 
   function buttonHandler() {
     const vocabInp = document.getElementById(vocabInpId) as HTMLInputElement;
@@ -70,7 +58,9 @@ export default function Vocabulary() {
           );
 
           if (result.result && result.result.length > 0) {
-            setVocabData(result.result.concat(vocabData));
+            setVocabData(result.result.concat(vocabData)); // CAUTION!
+            const resData = result.result.at(0) as DictApiResponseCase;
+            _indexedDB.create(resData);
             toast.success("New vocabulary data were saved!");
           }
         } else {

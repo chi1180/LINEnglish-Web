@@ -1,3 +1,5 @@
+import type { DictApiResponseCase, VocabDataType } from "./data_types";
+
 export class IndexedDBManager<T> {
   private dbName: string;
   private version: number;
@@ -63,13 +65,22 @@ export class IndexedDBManager<T> {
   }
 
   // Create: add data
-  async create(data: Omit<T, "id">): Promise<number> {
+  async create(data: DictApiResponseCase): Promise<number> {
     const db = await this.ensureOpen();
 
     return new Promise((resolve, reject) => {
       const transaction = db.transaction([this.storeName], "readwrite");
       const store = transaction.objectStore(this.storeName);
-      const request = store.add(data);
+
+      const saveData: VocabDataType = {
+        word: data.word,
+        data: data,
+        added_at: new Date().toISOString(),
+        last_questioned_at: "",
+        correct_count: 0,
+        question_count: 0,
+      };
+      const request = store.add(saveData);
 
       request.onerror = () => reject(request.error);
       request.onsuccess = () => resolve(request.result as number);
