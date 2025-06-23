@@ -6,7 +6,7 @@ import { HeaderSections } from "@/components/props";
 export default function About() {
   return (
     <>
-      <Header sections={HeaderSections("LP")} />
+      <Header sections={HeaderSections} />
 
       <section className="p-4 md:p-16 lg:p-32 py-32 !bg-(--text)">
         <div className="max-w-[1200px] mx-auto">
