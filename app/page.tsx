@@ -8,7 +8,7 @@ import { HeaderSections } from "@/components/props";
 export default function Home() {
   return (
     <>
-      <Header sections={HeaderSections("LP")} />
+      <Header sections={HeaderSections()} />
 
       {/* Top image view */}
       <section className="w-full h-[calc(100vh-7rem)] relative *:absolute">

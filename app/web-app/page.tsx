@@ -20,7 +20,7 @@ export default function WebApp() {
   // TODO : [ ] Make web-app header component.
   return (
     <>
-      <Header sections={HeaderSections("APP")} />
+      <Header sections={HeaderSections()} />
 
       <main className="p-12">
         <div className="flex gap-12">
