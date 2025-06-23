@@ -50,6 +50,8 @@ export default function Vocabulary() {
     } else {
       setBtnAble(false);
 
+      // TODO ::: Implement logic to check if word exists in SupabaseDB
+
       getVocabData(word).then((result) => {
         if (result.status === 200) {
           toast.success(result.message);
@@ -60,6 +62,10 @@ export default function Vocabulary() {
           if (result.result && result.result.length > 0) {
             setVocabData(result.result.concat(vocabData)); // CAUTION!
             const resData = result.result.at(0) as DictApiResponseCase;
+            const _indexedDB = new IndexedDBManager(
+              "linenglish",
+              "vocabularies",
+            );
             _indexedDB.create(resData);
             toast.success("New vocabulary data were saved!");
           }
@@ -78,7 +84,7 @@ export default function Vocabulary() {
 
   return (
     <>
-      <Header sections={HeaderSections("APP")} />
+      <Header sections={HeaderSections()} />
 
       {/* top section */}
       <div className="w-screen py-44 flex flex-col items-center justify-center">

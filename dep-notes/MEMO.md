@@ -1,17 +1,26 @@
-# 2025 Jun 20
+# 2025 Jun
 
-### Make vocabulary data logic ⚙️
+### 23
 
-- [ ] Get existing data from IndexedDB
-- [ ] Render vocabulary list elements
-- [ ] Get word from user input
-- [ ] Check is inputted word is existing in MongoDB
+**Data base data magement logic ⚙️**
+
+- [ ] Check is inputted word is existing in SupabaseDB
 - [ ] -> Save word data to IndexedDB
 - [ ] -> Add word data to users table vocab_data
 
 ---
 
-# 2025 Jun 18
+### 20
+
+**Make vocabulary data logic ⚙️**
+
+- [x] Get existing data from IndexedDB
+- [x] Render vocabulary list elements
+- [x] Get word from user input
+
+---
+
+## 18
 
 - [x] Use IndexedDB as a vocabulary storage.
 

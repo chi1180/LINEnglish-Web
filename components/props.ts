@@ -3,7 +3,6 @@
 import type { DictApiResponseCase } from "@/lib/data_types";
 import type { MouseEventHandler, PropsWithChildren } from "react";
 import type { LineUserInfo } from "@/lib/data_types";
-import path from "node:path/posix";
 
 export type HeaderProps = {
   sections: {
@@ -44,7 +43,7 @@ export type AccountManageBtnProps = {
 
 //---  < Props data />  ---//
 
-export function HeaderSections(page_type: "LP" | "APP") {
+export function HeaderSections(/** page_type: "LP" | "APP" */) {
   // switch (page_type) {
   //   case "LP":
   //     return [
